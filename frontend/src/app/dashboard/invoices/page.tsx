@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useInvoicesStore } from '@/store/invoices.ts';
 import { useProjectsStore } from '@/store/projects.ts';
 import { Invoice, InvoiceStatus } from '@/types';
+import { printInvoice } from '@/lib/print-invoice.ts';
 import { Button } from '@/components/ui/button.tsx';
 import { Plus, FileText, Send, CheckCircle, Trash2, Download, Calendar, AlertCircle } from 'lucide-react';
 
@@ -69,13 +70,7 @@ export default function InvoicesPage() {
   };
 
   const handleDownloadPdf = (id: number) => {
-    const url = `/api/invoices/${id}/pdf`;
-    const a = document.createElement('a');
-    a.href = url;
-    a.target = '_blank';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
+    void printInvoice(id);
   };
 
   const getProjectNames = (projectIds: number[]) =>

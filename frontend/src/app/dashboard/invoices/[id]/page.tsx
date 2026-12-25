@@ -5,6 +5,7 @@ import { useRouter, useParams } from 'next/navigation';
 import { useInvoicesStore } from '@/store/invoices.ts';
 import { useProjectsStore } from '@/store/projects.ts';
 import { useAuthStore } from '@/store/auth.ts';
+import { printInvoice } from '@/lib/print-invoice.ts';
 import { Button } from '@/components/ui/button.tsx';
 import { Invoice, InvoiceStatus, Project } from '@/types';
 import { ArrowLeft, Download, Send, CheckCircle, Trash2, Calendar } from 'lucide-react';
@@ -77,7 +78,7 @@ export default function InvoiceDetailPage() {
   };
 
   const handleDownload = () => {
-    window.open(`/api/invoices/${id}/pdf`, '_blank');
+    void printInvoice(id);
   };
 
   if (isLoading) {

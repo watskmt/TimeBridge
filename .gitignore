@@ -44,3 +44,7 @@ DOWNLOAD_LINKS.html
 DOWNLOAD_URLS.txt
 SESSION_HISTORY.md
 PROJECT_COMPLETION_SUMMARY.md
+
+# ===== Cloudflare =====
+frontend/.open-next/
+frontend/.wrangler/
