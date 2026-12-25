@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { useRouter, useParams } from 'next/navigation';
+import { Suspense, useEffect, useState } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useProjectsStore } from '@/store/projects.ts';
 import { Button } from '@/components/ui/button.tsx';
 import { ProjectStatus, CreateProjectRequest } from '@/types';
@@ -14,10 +14,9 @@ const statusOptions: { value: ProjectStatus; label: string }[] = [
   { value: 'completed', label: '完了' },
 ];
 
-export default function ProjectFormPage() {
+function ProjectForm() {
   const router = useRouter();
-  const params = useParams();
-  const projectId = params?.id ? Number(params.id) : null;
+  const projectId = Number(useSearchParams().get('id')) || null;
 
   const { fetchProject, createProject, updateProject } = useProjectsStore();
   const [isLoading, setIsLoading] = useState(!!projectId);
@@ -321,5 +320,13 @@ export default function ProjectFormPage() {
         </form>
       </div>
     </div>
+  );
+}
+
+export default function ProjectFormPage() {
+  return (
+    <Suspense>
+      <ProjectForm />
+    </Suspense>
   );
 }

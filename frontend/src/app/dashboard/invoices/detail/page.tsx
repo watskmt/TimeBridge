@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { useRouter, useParams } from 'next/navigation';
+import { Suspense, useEffect, useState } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useInvoicesStore } from '@/store/invoices.ts';
 import { useProjectsStore } from '@/store/projects.ts';
 import { useAuthStore } from '@/store/auth.ts';
@@ -24,10 +24,9 @@ const statusColors: Record<InvoiceStatus, string> = {
   overdue: 'bg-red-100 text-red-700',
 };
 
-export default function InvoiceDetailPage() {
+function InvoiceDetail() {
   const router = useRouter();
-  const params = useParams();
-  const id = Number(params?.id);
+  const id = Number(useSearchParams().get('id'));
 
   const { fetchInvoice, sendInvoice, markPaid, deleteInvoice } = useInvoicesStore();
   const { projects, fetchProjects } = useProjectsStore();
@@ -242,5 +241,13 @@ export default function InvoiceDetailPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function InvoiceDetailPage() {
+  return (
+    <Suspense>
+      <InvoiceDetail />
+    </Suspense>
   );
 }

@@ -157,7 +157,7 @@ export default function ProjectsPage() {
 
               {/* Card Footer */}
               <div className="bg-gray-50 p-4 flex items-center justify-between border-t">
-                <Link href={`/dashboard/projects/${project.id}`}>
+                <Link href={`/dashboard/projects/edit?id=${project.id}`}>
                   <Button variant="outline" size="sm" className="gap-2">
                     <Edit2 className="w-4 h-4" />
                     詳細

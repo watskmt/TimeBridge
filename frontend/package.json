@@ -32,7 +32,6 @@
   "devDependencies": {
     "@eslint/eslintrc": "^3.0.0",
     "@jest/globals": "^29.7.0",
-    "@opennextjs/cloudflare": "^1.21.2",
     "@testing-library/jest-dom": "^6.1.5",
     "@testing-library/react": "^14.1.0",
     "@types/node": "^20.10.0",

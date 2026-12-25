@@ -191,7 +191,7 @@ function InvoiceRow({
   return (
     <tr className={`hover:bg-gray-50 transition-colors ${isActing ? 'opacity-50' : ''}`}>
       <td className="px-5 py-4">
-        <Link href={`/dashboard/invoices/${invoice.id}`} className="font-mono text-sm font-semibold text-blue-600 hover:underline">
+        <Link href={`/dashboard/invoices/detail?id=${invoice.id}`} className="font-mono text-sm font-semibold text-blue-600 hover:underline">
           {invoice.invoice_number}
         </Link>
       </td>

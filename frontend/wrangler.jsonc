@@ -3,9 +3,8 @@
   "name": "timebridge",
   "main": "worker/index.ts",
   "compatibility_date": "2026-12-22",
-  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "observability": { "enabled": true },
-  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "assets": { "directory": "out", "binding": "ASSETS", "run_worker_first": ["/api", "/api/*"] },
   "workers_dev": true,
   "routes": [{ "pattern": "timebridge.amtech-service.com", "custom_domain": true }],
   "d1_databases": [
